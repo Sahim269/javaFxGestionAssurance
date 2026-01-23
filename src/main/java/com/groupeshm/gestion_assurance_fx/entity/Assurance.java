@@ -10,11 +10,24 @@ public class Assurance {
     @Column(name = "number")
     protected String numeroContrat;
     protected double montantCotisation;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected int id;
 
+    @ManyToOne
+    @JoinColumn(name = "type_assurance_id")
+    private TypeAssurance typeAssurance;
+
     protected static int compteurContracts;
+
+    public TypeAssurance getTypeAssurance() {
+        return typeAssurance;
+    }
+
+    public void setTypeAssurance(TypeAssurance typeAssurance) {
+        this.typeAssurance = typeAssurance;
+    }
 
     public Assurance(String nomClient, String numeroContrat, double montantCotisation, int id) {
         this.nomClient = nomClient;
@@ -25,12 +38,12 @@ public class Assurance {
 
     public Assurance() {}
 
-    public Assurance(String nomClient, double montantCotisation) {
+    public Assurance(String nomClient, double montantCotisation,TypeAssurance type) {
         compteurContracts++;
 
         this.nomClient = nomClient;
         this.montantCotisation = montantCotisation;
-
+        this.typeAssurance = type;
         //GENRER LE NUMERO DE CONTRACT
         this.numeroContrat = generateNumContract();
     }

@@ -1,7 +1,9 @@
 package com.groupeshm.gestion_assurance_fx;
 
 import com.groupeshm.gestion_assurance_fx.dao.AssuranceDao;
+import com.groupeshm.gestion_assurance_fx.dao.TypeAssuranceDao;
 import com.groupeshm.gestion_assurance_fx.entity.Assurance;
+import com.groupeshm.gestion_assurance_fx.entity.TypeAssurance;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,6 +19,7 @@ import java.util.ResourceBundle;
 public class HelloController implements Initializable {
 
     private AssuranceDao assuranceDao;
+    private TypeAssuranceDao typeAssuranceDao;
 
     @FXML
     private Button btn_add;
@@ -52,21 +55,33 @@ public class HelloController implements Initializable {
     private TableColumn<?, ?> col_nom;
 
     @FXML
+    private TableColumn<?, ?> col_type;
+
+    @FXML
     private TableView<Assurance> tab_assurance;
+
+    @FXML
+    private ComboBox<String> cbx_type;
 
     public HelloController() {
         this.assuranceDao = new AssuranceDao();
+        this.typeAssuranceDao = new TypeAssuranceDao();
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         ObservableList<Assurance> assurances = assuranceDao.findAll();
+        ObservableList<String> typeAssurances = typeAssuranceDao.getAllTypeAssurance();
         initialiseTable(assurances);
+        initialiseTypes(typeAssurances);
     }
 
     @FXML
     void addAssurance(ActionEvent event) {
-        Assurance a = new Assurance(txt_nom.getText(),Double.parseDouble(txt_montant.getText()));
+//        System.out.println(cbx_type.getSelectionModel().getSelectedItem().toString());
+
+        TypeAssurance type = typeAssuranceDao.getTypeAssuranceByLibelle(cbx_type.getSelectionModel().getSelectedItem());
+        Assurance a = new Assurance(txt_nom.getText(),Double.parseDouble(txt_montant.getText()),type);
         assuranceDao.insert(a);
         ObservableList<Assurance> assurances = assuranceDao.findAll();
         initialiseTable(assurances);
@@ -78,6 +93,7 @@ public class HelloController implements Initializable {
         txt_montant.clear();
         txt_nom.clear();
         tab_assurance.getSelectionModel().clearSelection();
+        cbx_type.getSelectionModel().selectFirst();
     }
 
     @FXML
@@ -122,14 +138,22 @@ public class HelloController implements Initializable {
             Assurance a = assuranceDao.findById(id);
             txt_nom.setText(a.getNomClient());
             txt_montant.setText(Double.toString(a.getMontantCotisation()));
+            cbx_type.getSelectionModel().select(a.getTypeAssurance().getLibelle());
         }
     }
 
-    void initialiseTable(ObservableList assurances){
+    void initialiseTable(ObservableList<Assurance> assurances){
         col_id.setCellValueFactory(new PropertyValueFactory<>("id"));
         col_numero.setCellValueFactory(new PropertyValueFactory<>("numeroContrat"));
         col_nom.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
         col_montant.setCellValueFactory(new PropertyValueFactory<>("montantCotisation"));
+        col_type.setCellValueFactory(new PropertyValueFactory<>("typeAssurance"));
         tab_assurance.setItems(assurances);
+    }
+
+    void initialiseTypes(ObservableList<String> typesAssurances){
+        cbx_type.setItems(typesAssurances);
+        cbx_type.getItems().addAll();
+        cbx_type.getSelectionModel().selectFirst();
     }
 }

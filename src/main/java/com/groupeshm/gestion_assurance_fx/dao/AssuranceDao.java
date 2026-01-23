@@ -45,7 +45,7 @@ public class AssuranceDao implements IAssuranceDao {
     public ObservableList<Assurance> findAll() {
         ObservableList<Assurance> assurances = FXCollections.observableArrayList();
         EntityManager em = emf.createEntityManager();
-        List<Assurance> assuranceList = em.createQuery("select a from Assurance a").getResultList();
+        List<Assurance> assuranceList = em.createQuery("select a from Assurance a", Assurance.class).getResultList();
         em.close();
         assurances.addAll(assuranceList);
         return  assurances;

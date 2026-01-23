@@ -8,6 +8,7 @@
     <persistence-unit name="PERSISTENCE" transaction-type="RESOURCE_LOCAL">
         <!-- Si vous avez des classes d'entité, listez-les -->
         <class>com.groupeshm.gestion_assurance_fx.entity.Assurance</class>
+        <class>com.groupeshm.gestion_assurance_fx.entity.TypeAssurance</class>
 
         <!-- <class>com.groupeshm.gestion_assurance_fx.entity.Client</class> -->
 
