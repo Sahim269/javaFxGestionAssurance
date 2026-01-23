@@ -1,4 +1,4 @@
-package com.groupeshm.gestion_assurance_fx.Interfaces;
+package com.groupeshm.gestion_assurance_fx.archives.Interfaces;
 
 
 import com.groupeshm.gestion_assurance_fx.entity.Assurance;
@@ -10,7 +10,7 @@ public interface IAssuranceDao {
     public void insert(Assurance assurance);
     public Assurance findById(int id);
     public List<Assurance> findAll();
-    public void update(Assurance assurance);
-    public void delete(Assurance assurance);
+    public void update(Assurance a);
+    public void delete(int id);
     public ObservableList<Assurance> getAssuranceLike(String chaine);
 }

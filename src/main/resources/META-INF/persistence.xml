@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="PERSISTENCE" transaction-type="RESOURCE_LOCAL">
+        <!-- Si vous avez des classes d'entité, listez-les -->
+        <class>com.groupeshm.gestion_assurance_fx.entity.Assurance</class>
+
+        <!-- <class>com.groupeshm.gestion_assurance_fx.entity.Client</class> -->
+
+        <properties>
+            <!-- Utilisez jakarta.persistence au lieu de javax.persistence -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/gestion_assurance"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="admin"/>
+
+            <!-- Hibernate properties -->
+            <!-- NOTE: hibernate.dialect n'est plus nécessaire avec Hibernate 7+ -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Pour voir plus de logs -->
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

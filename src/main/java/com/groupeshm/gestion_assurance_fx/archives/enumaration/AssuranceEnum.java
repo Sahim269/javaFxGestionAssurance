@@ -1,4 +1,4 @@
-package com.groupeshm.gestion_assurance_fx.enumaration;
+package com.groupeshm.gestion_assurance_fx.archives.enumaration;
 
 public enum AssuranceEnum {
     Habitat("Assurance Habitation"),

@@ -8,7 +8,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 
@@ -84,7 +83,7 @@ public class HelloController implements Initializable {
     @FXML
     void deleteAssurance(ActionEvent event) {
         int id = tab_assurance.getSelectionModel().getSelectedItem().getId();
-        assuranceDao.delete(assuranceDao.findById(id));
+        assuranceDao.delete(id);
         ObservableList<Assurance> assurances = assuranceDao.findAll();
         initialiseTable(assurances);
         clear(event);
@@ -93,9 +92,13 @@ public class HelloController implements Initializable {
     @FXML
     void updateAssurance(ActionEvent event) {
         int id = tab_assurance.getSelectionModel().getSelectedItem().getId();
+
         Assurance a = assuranceDao.findById(id);
         a.setNomClient(txt_nom.getText());
-        a.setMontantCotisation(Double.parseDouble(txt_nom.getText()));
+        a.setMontantCotisation(Double.parseDouble(txt_montant.getText()));
+
+        assuranceDao.update(a);
+
         ObservableList<Assurance> assurances = assuranceDao.findAll();
         initialiseTable(assurances);
         clear(event);

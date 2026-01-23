@@ -1,9 +1,17 @@
 package com.groupeshm.gestion_assurance_fx.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "assurances")
 public class Assurance {
+
     protected String nomClient;
+    @Column(name = "number")
     protected String numeroContrat;
     protected double montantCotisation;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected int id;
 
     protected static int compteurContracts;
