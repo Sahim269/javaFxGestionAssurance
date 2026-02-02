@@ -82,10 +82,14 @@ public class HelloController implements Initializable {
 
         TypeAssurance type = typeAssuranceDao.getTypeAssuranceByLibelle(cbx_type.getSelectionModel().getSelectedItem());
         Assurance a = new Assurance(txt_nom.getText(),Double.parseDouble(txt_montant.getText()),type);
-        assuranceDao.insert(a);
-        ObservableList<Assurance> assurances = assuranceDao.findAll();
-        initialiseTable(assurances);
-        clear(event);
+        //VERIFIER LE TYPE Du nom
+        if(a.getMontantCotisation()>=0){
+            assuranceDao.insert(a);
+            ObservableList<Assurance> assurances = assuranceDao.findAll();
+            initialiseTable(assurances);
+            clear(event);
+        }
+
     }
 
     @FXML
@@ -112,6 +116,9 @@ public class HelloController implements Initializable {
         Assurance a = assuranceDao.findById(id);
         a.setNomClient(txt_nom.getText());
         a.setMontantCotisation(Double.parseDouble(txt_montant.getText()));
+
+        TypeAssurance t = typeAssuranceDao.getTypeAssuranceByLibelle(cbx_type.getSelectionModel().getSelectedItem());
+        a.setTypeAssurance(t);
 
         assuranceDao.update(a);
 

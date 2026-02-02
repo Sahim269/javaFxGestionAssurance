@@ -38,4 +38,9 @@ public class TypeAssurance {
     public void setAssurances(List<Assurance> assurances) {
         this.assurances = assurances;
     }
+
+    @Override
+    public String toString() {
+        return this.libelle;
+    }
 }
